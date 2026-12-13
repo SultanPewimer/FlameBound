@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d0msfojycjy8n"]
+
+[ext_resource type="Script" uid="uid://rs3dy70kqtkv" path="res://scripts/objects/candle_pickup.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 42.0
+
+[node name="CandlePickup" type="Area2D" unique_id=801912463]
+collision_layer = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1728110298]
+shape = SubResource("CircleShape2D_pickup")

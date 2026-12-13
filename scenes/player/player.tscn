@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bw5uy3fasggyc"]
+
+[ext_resource type="Script" uid="uid://wymrnphnl5m" path="res://scripts/player/player.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/player/Default/walking_frames.tres" id="3_walking"]
+[ext_resource type="SpriteFrames" path="res://assets/player/WithCandle/walking_candle_frames.tres" id="4_candle_walking"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 8.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1231595802]
+motion_mode = 1
+script = ExtResource("1_script")
+move_speed = 89.0
+
+[node name="WalkingSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -31)
+scale = Vector2(0.1859, 0.1859)
+sprite_frames = ExtResource("3_walking")
+animation = &"move_down"
+
+[node name="CandleWalkingSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -31)
+scale = Vector2(0.22625, 0.22625)
+sprite_frames = ExtResource("4_candle_walking")
+animation = &"move_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1973783805]
+shape = SubResource("CircleShape2D_feet")

@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://d4gjabwsid87w"]
+
+[ext_resource type="Texture2D" uid="uid://c5mmc5ytx5wdr" path="res://assets/environment/Arena.png" id="1_arena"]
+[ext_resource type="PackedScene" uid="uid://bw5uy3fasggyc" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/objects/candle_pickup.tscn" id="3_candle"]
+[ext_resource type="PackedScene" path="res://scenes/objects/ritual_point.tscn" id="4_ritual"]
+[ext_resource type="Script" uid="uid://c2qtyi4kjgsnm" path="res://scripts/world/arena.gd" id="5_script"]
+
+[node name="Arena" type="Node2D" unique_id=665134781]
+script = ExtResource("5_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1248848073]
+texture = ExtResource("1_arena")
+centered = false
+
+[node name="CandlePickups" type="Node2D" parent="." unique_id=1984882511]
+
+[node name="TopLeft" parent="CandlePickups" unique_id=717387529 instance=ExtResource("3_candle")]
+position = Vector2(257, 202)
+
+[node name="TopLeftInner" parent="CandlePickups" unique_id=1701173824 instance=ExtResource("3_candle")]
+position = Vector2(527, 226)
+
+[node name="TopRightInner" parent="CandlePickups" unique_id=2035219421 instance=ExtResource("3_candle")]
+position = Vector2(985, 244)
+
+[node name="TopRight" parent="CandlePickups" unique_id=1580403213 instance=ExtResource("3_candle")]
+position = Vector2(1256, 220)
+
+[node name="Left" parent="CandlePickups" unique_id=289631731 instance=ExtResource("3_candle")]
+position = Vector2(273, 403)
+
+[node name="BottomLeft" parent="CandlePickups" unique_id=379429649 instance=ExtResource("3_candle")]
+position = Vector2(316, 663)
+
+[node name="Right" parent="CandlePickups" unique_id=1494759940 instance=ExtResource("3_candle")]
+position = Vector2(1215, 591)
+
+[node name="BottomRight" parent="CandlePickups" unique_id=412935843 instance=ExtResource("3_candle")]
+position = Vector2(1233, 787)
+
+[node name="BottomLeft2" parent="CandlePickups" unique_id=786094089 instance=ExtResource("3_candle")]
+position = Vector2(218, 628)
+
+[node name="RitualPoints" type="Node2D" parent="." unique_id=316300144]
+position = Vector2(1, 13)
+
+[node name="Top" parent="RitualPoints" unique_id=1214941299 instance=ExtResource("4_ritual")]
+position = Vector2(766, 382)
+
+[node name="Right" parent="RitualPoints" unique_id=1528805423 instance=ExtResource("4_ritual")]
+position = Vector2(884, 484)
+
+[node name="Bottom" parent="RitualPoints" unique_id=1063721778 instance=ExtResource("4_ritual")]
+position = Vector2(766, 586)
+
+[node name="Left" parent="RitualPoints" unique_id=1468143428 instance=ExtResource("4_ritual")]
+position = Vector2(648, 484)
+
+[node name="ArenaBoundary" type="StaticBody2D" parent="." unique_id=546207096]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ArenaBoundary" unique_id=2085968043]
+build_mode = 1
+polygon = PackedVector2Array(270, 230, 570, 230, 650, 245, 890, 245, 970, 230, 1260, 230, 1300, 300, 1300, 660, 1230, 750, 1000, 780, 880, 830, 660, 830, 540, 780, 310, 750, 240, 660, 240, 300)
+
+[node name="Player" parent="." unique_id=465519750 instance=ExtResource("2_player")]
+position = Vector2(765, 496)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1900904765]
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 1536
+limit_bottom = 1024
+position_smoothing_enabled = true
+
+[node name="CompletionScreen" type="CanvasLayer" parent="." unique_id=641391638]
+layer = 10
+
+[node name="Overlay" type="Control" parent="CompletionScreen" unique_id=20185147]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Darkness" type="ColorRect" parent="CompletionScreen/Overlay" unique_id=43592901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CompletionText" type="Label" parent="CompletionScreen/Overlay" unique_id=1107595589]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 64
+text = "stage 1 completed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="CompletionScreen/Overlay" unique_id=2132236341]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -110.0
+offset_right = 140.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Start"
+
+[node name="TutorialButton" type="Button" parent="CompletionScreen/Overlay" unique_id=1451839579]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = 20.0
+offset_right = 140.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Tutorial"
+
+[node name="TutorialPanel" type="PanelContainer" parent="CompletionScreen/Overlay" unique_id=1774443203]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.12
+anchor_top = 0.1
+anchor_right = 0.88
+anchor_bottom = 0.9
+
+[node name="Margin" type="MarginContainer" parent="CompletionScreen/Overlay/TutorialPanel" unique_id=1791866690]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="Content" type="VBoxContainer" parent="CompletionScreen/Overlay/TutorialPanel/Margin" unique_id=393706716]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CompletionScreen/Overlay/TutorialPanel/Margin/Content" unique_id=390927742]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "Cara Bermain"
+horizontal_alignment = 1
+
+[node name="Instructions" type="RichTextLabel" parent="CompletionScreen/Overlay/TutorialPanel/Margin/Content" unique_id=1263307445]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/bold_font_size = 26
+bbcode_enabled = true
+text = "[b]Tujuan ritual[/b]
+Nyalakan keempat titik ritual di tengah arena untuk menyelesaikan stage.
+
+[b]Bergerak dan membawa lilin[/b]
+Gunakan W, A, S, D untuk bergerak. Dekati tempat lilin di tepi arena untuk mengambilnya otomatis. Kamu hanya bisa membawa satu lilin. Tempat lilin dapat dipakai berkali-kali.
+Bawa lilin ke titik ritual yang belum menyala. Lilin akan ditempatkan otomatis. Ulangi sampai semua titik menyala.
+
+[b]Wrath dan rasa takut terhadap api[/b]
+Wrath selalu mengejarmu. Saat membawa lilin, semakin dekat Wrath denganmu, semakin lambat gerakannya. Tetap jaga jarak: Wrath masih dapat menyentuh dan melukaimu.
+
+[b]Health dan Game Over[/b]
+Kamu mulai dengan Health = 3. Sentuhan Wrath mengurangi 1 HP, dengan jeda 1,2 detik antar damage. Saat HP habis, tekan Retry untuk mengulang stage yang sama. HP, lilin, ritual, dan musuh akan direset.
+
+[b]Perkembangan stage[/b]
+Stage 1 tanpa Wrath. Mulai stage 2, jumlahnya bertambah satu tiap stage hingga maksimal 5 Wrath pada stage 6. Mulai stage 7, kecepatan Wrath naik 5% dari stage sebelumnya. Efek takut api tetap berlaku.
+Setelah ritual selesai, stage berikutnya dimulai otomatis di arena yang sama dengan HP kembali penuh."
+
+[node name="BackButton" type="Button" parent="CompletionScreen/Overlay/TutorialPanel/Margin/Content" unique_id=1795535666]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Kembali"
+
+[node name="MenuCamera" type="Camera2D" parent="." unique_id=792078936]
+position = Vector2(768, 512)
+zoom = Vector2(2, 2)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1790217353]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1506750074]
+layer = 5
+
+[node name="HealthLabel" type="Label" parent="HUD" unique_id=1738280865]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 80.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 36
+text = "Health = 3"

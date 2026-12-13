@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/wrath.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/enemies/wrath_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="BodyShape"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="ContactShape"]
+radius = 21.0
+
+[node name="Wrath" type="CharacterBody2D"]
+motion_mode = 1
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -26)
+scale = Vector2(0.29, 0.29)
+sprite_frames = ExtResource("2_frames")
+animation = &"chase_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BodyShape")
+
+[node name="ContactArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("ContactShape")

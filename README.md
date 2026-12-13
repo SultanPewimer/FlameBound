@@ -88,11 +88,11 @@ Asal pembuatan visual belum dapat dipastikan hanya dari file PNG atau riwayat in
 
 | Aset | Deklarasi sumber yang masih diperlukan |
 | --- | --- |
-| `WalkingSpriteSheet.png` | **[ISI SENDIRI]**  ChatGpt Image Generation |
-| `WalkWithCandle.png` | **[ISI SENDIRI]**  ChatGpt Image Generation |
-| `Wrath.png` | **[ISI SENDIRI]**  ChatGpt Image Generation |
-| `Arena.png` | **[ISI SENDIRI]**  ChatGpt Image Generation |
-| `FireSpriteSheet.png` | **[ISI SENDIRI]**  ChatGpt Image Generation |
+| `WalkingSpriteSheet.png` | ChatGpt Image Generation |
+| `WalkWithCandle.png` | ChatGpt Image Generation |
+| `Wrath.png` | ChatGpt Image Generation |
+| `Arena.png` | ChatGpt Image Generation |
+| `FireSpriteSheet.png` | ChatGpt Image Generation |
 | Audio dalam `assets/audio` | Sintesis lokal melalui [tools/generate_audio.py](tools/generate_audio.py), tanpa sampel eksternal; rincian di [assets/audio/README.md](assets/audio/README.md) |
 
 Runway sempat diperiksa untuk pembuatan audio, tetapi tidak digunakan untuk menghasilkan audio proyek karena fitur tersebut tidak tersedia pada paket akun yang terhubung. Jangan mengatribusikan WAV dalam proyek ini sebagai keluaran Runway.
